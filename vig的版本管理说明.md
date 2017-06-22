@@ -2,7 +2,7 @@ vig 目前尚处于初级阶段，但是已经可以使用，功能已经经过�
 
 但是我们不会采用SEMVER的形式进行版本管理，原因是SEMVER的版本管理存在严重的非现实主义。
 
-就是SEMVER认为人类不会不错，并且从引入SEMVER的npm的大量问题来看，SEMVER是一个很失败的版本管理方案。
+就是SEMVER认为人类不会出错，并且从引入SEMVER的npm的大量问题来看，SEMVER是一个很失败的版本管理方案。
 
 所以vig的版本管理将会走Effective Versioning的方案。
 
