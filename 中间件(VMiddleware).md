@@ -12,7 +12,7 @@ middlewares: {
    post: async(req, res, scope) {
    },
    /// 返回数组
-   put: [new Promise(), new Promise(), ... , ]
+   put: [async () => {}, async () => {}, ... , async () => {}]
 }
 ...
 });
@@ -32,3 +32,29 @@ middlewares: {
 ```
 
 然后在对应的文件里放上返回函数或者数组即可。
+
+3. express 中间件在 vig里的使用
+
+```
+import { promisify } from "bluebird";
+import * as middleware from "express-middleware";
+
+import { VBase, VHandler } from "vig";
+
+const base = new VBase();
+
+const handler = new VHandler({
+...
+middlewares: {
+   // 返回函数
+   get: base.toAsync(middleware, middleware),
+   post: base.toAsync(middleware, middleware),,
+   /// 返回数组
+   put: [async () => {}, async () => {}, ... , async () => {}]
+}
+...
+});
+
+```
+
+
