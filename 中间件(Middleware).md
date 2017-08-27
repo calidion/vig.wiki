@@ -5,6 +5,9 @@
 
 
 # 编写方式
+
+## 常规的写法
+
 在vig里编写中间件的方式是：
 
 1. 直接写在handlers
@@ -64,4 +67,27 @@ middlewares: {
 
 ```
 
+## 可阻止执行的中间件
+
+通常中间件都是不返回的，但是如何你在中间件里返回了布尔值：false，那么vig就会中断执行，完成整个`Web直线`的执行。
+
+```js
+const handler = new VHandler({
+...
+middlewares: {
+   // 可退出中间件
+   get: async(req, res, scope) {
+     ...
+     return false;
+     ...
+   },
+   post: async(req, res, scope) {
+   },
+   /// 返回数组
+   put: [async () => {}, async () => {}, ... , async () => {}]
+}
+...
+});
+
+```
 
