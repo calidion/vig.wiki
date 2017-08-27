@@ -49,22 +49,17 @@ middlewares: {
 import { promisify } from "bluebird";
 import * as middleware from "express-middleware";
 
-import { VBase, VHandler } from "vig";
+import { VHandler } from "vig";
 
-const base = new VBase();
+middleware = promisify(middleware);
 
 const handler = new VHandler({
 ...
 middlewares: {
-   // 返回函数
-   get: base.toAsync(middleware, middleware),
-   post: base.toAsync(middleware, middleware),,
-   /// 返回数组
-   put: [async () => {}, async () => {}, ... , async () => {}]
+   get: middleware
 }
 ...
 });
-
 ```
 
 ## 可阻止执行的中间件
@@ -81,11 +76,7 @@ middlewares: {
      // 执行到这里，会让整个请求退出
      return false;
      ...
-   },
-   post: async(req, res, scope) {
-   },
-   /// 返回数组
-   put: [async () => {}, async () => {}, ... , async () => {}]
+   }
 }
 ...
 });
