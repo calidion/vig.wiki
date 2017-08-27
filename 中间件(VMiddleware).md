@@ -23,7 +23,7 @@ middlewares: {
 
 创建如下的文件夹：
 
-```
+```sh
 \-
 |---middlewares
 |   |---get.ts
@@ -35,7 +35,7 @@ middlewares: {
 
 3. express 中间件在 vig里的使用
 
-```
+```js
 import { promisify } from "bluebird";
 import * as middleware from "express-middleware";
 
