@@ -78,6 +78,7 @@ middlewares: {
    // 可退出中间件
    get: async(req, res, scope) {
      ...
+     // 执行到这里，会让整个请求退出
      return false;
      ...
    },
